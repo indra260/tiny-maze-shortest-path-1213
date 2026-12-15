@@ -1,8 +1,8 @@
-import glob,re
-a,=glob.glob('/input/*');o=open('/output'+a[6:-2]+'out','w')
-for m in re.split(r'\d.*\n',open(a).read())[2:]:
- g='#'*(w:=m.find('\n')+1)+'#'.join(m.split())+'#'*w;d={g.find('S'):0};q=[*d]
- for x in q:
-  for y in x-1,x+1,x-w,x+w:
-   if g[y]>'#'and y not in d:d[y]=d[x]+1;q+=y,
+import re,glob
+f,=glob.glob('/input/*');o=open('/output'+f[6:-2]+'out','w')
+for m in re.split('\d.*\n',open(f).read())[2:]:
+ w=m.index('\n')+1;g='#'*w+m+'#'*w;d={g.find('S'):0};q=[*d]
+ for v in q:
+  for u in v-1,v+1,v-w,v+w:
+   if g[u]>'#'and u not in d:d[u]=d[v]+1;q+=u,
  print(d.get(g.find('E'),-1),file=o)
